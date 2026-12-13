@@ -284,9 +284,11 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 .art .k{font:600 28px/1 Caveat,cursive;color:var(--gold2)}
 .art h2{margin:8px 0 18px}
 .art p{color:#dbe3ff;margin:0 0 16px;max-width:60ch}
-.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gal img{grid-column:span 2}
+.gal img:nth-child(n+5){grid-column:span 3}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;cursor:zoom-in}
-.gal img:first-child{grid-column:span 3;aspect-ratio:16/10}
+.gal img:first-child{grid-column:span 6;aspect-ratio:16/10}
 .objdat{font-size:11px;color:rgba(219,227,255,.45);margin:2px 0 6px;letter-spacing:.02em}
 .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px}
 @media(max-width:900px){.art{grid-template-columns:1fr}}
@@ -298,7 +300,7 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 <p>U Dugom Selu družili smo se u Domu hrvatskih branitelja (kognitivne radionice, početni tečaj informatike i Sportski petak branitelja), u Gradskoj udruzi umirovljenika Dugo Selo (sportsko-rekreativne radionice i info kutak) te u prostoru Udruge sindikata umirovljenika Hrvatske Dugo Selo, gdje je u petak bilo veselo uz Čovječe, ne ljuti se i druge igre za pamćenje. U Brckovljanima se vježbalo u Društvenom domu Štakorovec, a u Rugvici su se u četvrtak u Društvenom domu radile rukotvorine, dok su navečer u Črncu bili pikado, šah i društvene igre.</p>
 <p>Sljedeći tjedan nastavljamo. Raspored za svako mjesto je gore, a prijaviti se možete preko obrasca ili aplikacije.</p>
 </div>
-<div class="gal"><img src="img/ds-informatika.jpg" alt="Radionica početne informatičke pismenosti, Dom hrvatskih branitelja, prosinac 2026."><img src="img/ds-covjece.jpg" alt="Kognitivne radionice Dugo Selo 4.12.2026"><img src="img/rug-rukotvorine2.jpg" alt="Rukotvorine Rugvica 3.12.2026"><img src="img/ds-covjece2.jpg" alt="Društvene igre Dugo Selo 4.12.2026"></div>
+<div class="gal"><img src="img/ds-informatika.jpg" alt="Radionica početne informatičke pismenosti, Dom hrvatskih branitelja, prosinac 2026."><img src="img/ds-covjece.jpg" alt="Kognitivne radionice Dugo Selo 4.12.2026"><img src="img/rug-rukotvorine2.jpg" alt="Rukotvorine Rugvica 3.12.2026"><img src="img/ds-covjece2.jpg" alt="Društvene igre Dugo Selo 4.12.2026"><img src="img/ds-lopte.jpg" alt="Vježbe s loptama, prosinac 2026."><img src="img/ds-sah.jpg" alt="Šah, prosinac 2026."></div>
 </div></section></div>
 <div class="pg" data-p="prijava"><style>
 .qrs{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:26px;align-items:center}
