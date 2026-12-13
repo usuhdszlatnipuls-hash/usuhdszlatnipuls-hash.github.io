@@ -243,7 +243,7 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 .chip{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);font:600 16px Lexend,sans-serif;cursor:pointer}
 :root[data-theme=dark] .chip{border-color:var(--gold2)}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff}:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--gold);color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .gh{font-weight:700;font-size:15px;color:var(--mut);padding:0 6px}
 .day{background:var(--sky);border-radius:14px;padding:8px;min-height:120px}
 .day .n{font-weight:800;font-size:18px}.day.x{opacity:.35}.day.now{outline:3px solid var(--gold)}
@@ -367,17 +367,22 @@ const dt=s=>new Date(s+'T12:00');
 let D=[],F='Sve';
 fetch('prosinac.json').then(r=>r.json()).then(j=>{D=j;week();cal();article()});
 
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function week(){
-  const W=D.filter(x=>x.d>='2026-12-14'&&x.d<='2026-12-20');
+  const t=new Date();t.setHours(12);const wd=t.getDay();const mon=new Date(t);mon.setDate(t.getDate()+(wd===0?1:1-wd));
+  let a=iso(mon),b;{const e=new Date(mon);e.setDate(mon.getDate()+6);b=iso(e)}
+  if(!D.some(x=>x.d>=a&&x.d<=b)){const n=D.find(x=>x.d>=a);if(n){const m=dt(n.d);m.setDate(m.getDate()-((m.getDay()+6)%7));a=iso(m);const e=new Date(m);e.setDate(m.getDate()+6);b=iso(e)}}
+  const W=D.filter(x=>x.d>=a&&x.d<=b);
+  if(W.length){const MJG=['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];const f=dt(W[0].d),z=dt(W[W.length-1].d);document.getElementById('wk-t').textContent=`${f.getDate()}.–${z.getDate()}. ${MJG[z.getMonth()]} ${z.getFullYear()}.`}
   document.getElementById('cols').innerHTML=LOC.map(l=>`<div class="col" style="--lc:${C[l]}"><img src="img/${IMG[l]}.jpg" alt=""><h3>${l}</h3><ol>${W.filter(x=>x.l===l).map(x=>{const d=dt(x.d);return `<li class="wl" data-i="${D.indexOf(x)}" tabindex="0" role="button"><div class="dn">${DN[d.getDay()]}<b>${d.getDate()}.12.</b></div><div><span class="t">${esc(x.od)}–${esc(x.do)}</span><div class="a">${esc(x.a)}</div><div class="m">${esc(x.o?x.o+' · ':'')}${esc(x.m)}${x.adr?', '+esc(x.adr):''}</div><div class="m">Voditelj: ${esc(x.v)}</div></div></li>`}).join('')}</ol></div>`).join('');
 }
 function cal(){
   const fil=document.getElementById('fil');
   fil.innerHTML=['Sve',...LOC].map(l=>`<button class="chip" aria-pressed="${l===F}" data-l="${l}">${l==='Sve'?'Sva mjesta':l}</button>`).join('');
-  const days=[];for(let i=1;i<=31;i++){const s='2026-12-'+String(i).padStart(2,'0');const w=dt(s).getDay();if(w>0&&w<6)days.push(s)}
+  const days=[];for(let i=1;i<=31;i++){const s='2026-12-'+String(i).padStart(2,'0');const w=dt(s).getDay();if(w>0)days.push(s)}
   const pad=dt(days[0]).getDay()-1;
   const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-  document.getElementById('grid').innerHTML=['Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak'].map(h=>`<div class="gh">${h}</div>`).join('')+'<div class="day x"></div>'.repeat(pad)+days.map(s=>{const E=D.filter(x=>x.d===s&&(F==='Sve'||x.l===F));return `<div class="day${E.length?'':' x'}${s===today?' now':''}"><div class="n">${dt(s).getDate()}.</div>${E.map(x=>`<button class="ev" style="--c:${C[x.l]}" data-i="${D.indexOf(x)}"><b>${esc(x.od)}–${esc(x.do)}</b><span class="nm">${esc(x.a)}</span><small>${esc(x.m)}${x.adr?', '+esc(x.adr):''}</small><small>Voditelj: ${esc(x.v)}</small></button>`).join('')}</div>`}).join('');
+  document.getElementById('grid').innerHTML=['Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'].map(h=>`<div class="gh">${h}</div>`).join('')+'<div class="day x"></div>'.repeat(pad)+days.map(s=>{const E=D.filter(x=>x.d===s&&(F==='Sve'||x.l===F));return `<div class="day${E.length?'':' x'}${s===today?' now':''}"><div class="n">${dt(s).getDate()}.</div>${E.map(x=>`<button class="ev" style="--c:${C[x.l]}" data-i="${D.indexOf(x)}"><b>${esc(x.od)}–${esc(x.do)}</b><span class="nm">${esc(x.a)}</span><small>${esc(x.m)}${x.adr?', '+esc(x.adr):''}</small><small>Voditelj: ${esc(x.v)}</small></button>`).join('')}</div>`}).join('');
 }
 document.getElementById('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.l;cal()});
 function article(){
@@ -392,7 +397,7 @@ document.getElementById('yrs').innerHTML=Y.map(y=>`<div class="yr"><h3>${y.t}</h
 const nums=document.querySelectorAll('.num');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.closest('.yr')?.classList.add('vis');const N=+e.target.dataset.n,t0=performance.now();const red=matchMedia('(prefers-reduced-motion:reduce)').matches;const st=t=>{const k=red?1:Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(N*(1-(1-k)**3)).toLocaleString('hr-HR');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.4});
 
-const A=[['Prosinac 2026.',['Mjesečni kalendar aktivnosti – prosinac 2026.','Ovaj tjedan u Zlatnom pulsu, 14.–18.12. (tri plakata)','Što smo radili: 1.–5.12.']],['Studeni 2026.',['Mjesečni kalendar aktivnosti – studeni 2026.','Tjedni pregledi']],['Listopad 2026.',['Mjesečni kalendar aktivnosti – listopad 2026.','Izlet Vukovar 24.10.2026.']],['Rujan 2026.',['Mjesečni kalendar aktivnosti – rujan 2026.']],['Kolovoz 2026.',['Besplatne edukacije','Tjedni pregled 10.–16.8.']],['Srpanj 2026.',['Izlet Novi Vinodolski']],['Lipanj 2026.',['Projekt Zlatni puls je započeo','Otvaranje info kutaka','Sportsko-zdravstvena manifestacija 6.6.']]];
+const A=[['Prosinac 2026.',['Mjesečni kalendar aktivnosti – prosinac 2026.','Ovaj tjedan u Zlatnom pulsu, 14.–19.12.','Ovaj tjedan u Zlatnom pulsu, 21.–23.12.','Što smo radili: 1.–5.12.']],['Studeni 2026.',['Mjesečni kalendar aktivnosti – studeni 2026.','Tjedni pregledi']],['Listopad 2026.',['Mjesečni kalendar aktivnosti – listopad 2026.','Izlet Vukovar 24.10.2026.']],['Rujan 2026.',['Mjesečni kalendar aktivnosti – rujan 2026.']],['Kolovoz 2026.',['Besplatne edukacije','Tjedni pregled 10.–16.8.']],['Srpanj 2026.',['Izlet Novi Vinodolski']],['Lipanj 2026.',['Projekt Zlatni puls je započeo','Otvaranje info kutaka','Sportsko-zdravstvena manifestacija 6.6.']]];
 document.getElementById('arch').innerHTML=A.map(([m,l],i)=>`<details${i?'':' open'}><summary>${m}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
 
 const P=['pocetna','tjedan','kalendar','novosti','prijava','arhiva'];
@@ -494,7 +499,7 @@ document.querySelectorAll('.qr>img').forEach(im=>{const d=document.createElement
 /* 6. kad se otvori stranica, njezini dijelovi lagano ulaze jedan za drugim */
 const STG={tjedan:'#cols .col, #cols li, .posters',novosti:'.art>div:first-child>*, .gal img',prijava:'.qrs>div, .mjg>div',arhiva:'#arch details',kalendar:'#fil button'};
 function stg(){if(red)return;const p=document.querySelector('.pg.on')?.dataset.p;const s=STG[p];if(!s)return;document.querySelectorAll('.pg.on '+s).forEach((e,i)=>{e.classList.remove('ul');void e.offsetWidth;e.style.animationDelay=Math.min(i*45,900)+'ms';e.classList.add('ul')})}
-addEventListener('hashchange',()=>{if(P.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0);setTimeout(stg,10)});stg();
+addEventListener('hashchange',()=>{if(['pocetna','tjedan','kalendar','novosti','prijava','arhiva'].includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0);setTimeout(stg,10)});stg();
 })();
 </script>
 </body></html>
