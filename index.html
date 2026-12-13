@@ -31,7 +31,7 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 </style>
 <nav class="nav"><div class="w">
 <a class="logo" href="#pocetna"><img src="img/logo.png" alt="Zlatni puls">Zlatni puls</a>
-<ul><li><a href="#pocetna">Početna</a></li><li><a href="#tjedan">Ovaj tjedan</a></li><li><a href="#kalendar">Kalendar</a></li><li><a href="#novosti">Novosti</a></li><li><a href="#arhiva">Arhiva</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+<ul><li><a href="#pocetna">Početna</a></li><li><a href="#tjedan">Ovaj tjedan</a></li><li><a href="#kalendar">Kalendar</a></li><li><a href="#novosti">Novosti</a></li><li><a href="#arhiva">Arhiva</a></li><li><a href="#prijava">Kontakt</a></li></ul>
 <a class="btn b1" href="#prijava">Prijavi se</a></div></nav>
 
 
@@ -192,7 +192,7 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 <h2>Zlatni puls u brojkama</h2>
 <p class="lead">Po projektnim godinama. Brojke se same zbrajaju iz baze aplikacije nakon svake održane radionice.</p>
 <div class="yrs" id="yrs"></div>
-<p class="sample">Stanje 12.12.2026.: radionice Programa aktivnog starenja (A2) po mjesečnom kalendaru aktivnosti (od 1.9.) i iz predanih mapa ZNS1; osobe = sve osobe upisane u bazu. Godišnji cilj prema Ugovoru: 791 radionica A2 i najmanje 303 uključene osobe. Kad se stranica spoji s bazom, brojke se same osvježavaju.</p>
+
 <div class="goal"><div><b>910</b>osoba je cilj projekta</div><div><b>1.770</b>aktivnosti kroz 36 mjeseci</div><div><b>3</b>mjesta: Dugo Selo, Rugvica, Brckovljani</div></div>
 </div></section>
 
@@ -291,13 +291,12 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 @media(max-width:900px){.art{grid-template-columns:1fr}}
 </style>
 <section class="navy" id="novosti"><div class="w art">
-<div><span class="tag">Primjer tjednog članka · čeka klik Objavi</span>
-<div class="k" style="margin-top:22px">Što smo radili ovaj tjedan</div>
+<div><div class="k">Što smo radili ovaj tjedan</div>
 <h2>Prvi prosinački tjedan: igre, vježbe i rukotvorine</h2>
 <p id="art-p1"></p>
-<p>U Rugvici su se u četvrtak radile rukotvorine u Društvenom domu, a navečer su u Črncu bili pikado, šah i društvene igre. U Dugom Selu je u petak kod Udruge SUH bilo veselo uz Čovječe, ne ljuti se i druge igre za pamćenje.</p>
+<p>U Dugom Selu družili smo se u Domu hrvatskih branitelja s Udrugom ratnih veterana Domovinskog rata „Crne mambe” (kognitivne radionice, početni tečaj informatike i Sportski petak branitelja), u Gradskoj udruzi umirovljenika Dugo Selo (sportsko-rekreativne radionice i info kutak) te u prostoru Udruge sindikata umirovljenika Hrvatske Dugo Selo, gdje je u petak bilo veselo uz Čovječe, ne ljuti se i druge igre za pamćenje. U Brckovljanima se vježbalo u Društvenom domu Štakorovec, a u Rugvici su se u četvrtak u Društvenom domu radile rukotvorine, dok su navečer u Črncu bili pikado, šah i društvene igre.</p>
 <p>Sljedeći tjedan nastavljamo. Raspored za svako mjesto je gore, a prijaviti se možete preko obrasca ili aplikacije.</p>
-<p class="sample">Članak sam napiše Claude svakog petka iz kalendara i fotografija u aplikaciji. Na stranicu ide tek kad ga odobriš.</p></div>
+</div>
 <div class="gal"><img src="img/ds-covjece.jpg" alt="Kognitivne radionice Dugo Selo 4.12.2026"><img src="img/rug-rukotvorine2.jpg" alt="Rukotvorine Rugvica 3.12.2026"><img src="img/ds-covjece2.jpg" alt="Društvene igre Dugo Selo 4.12.2026"></div>
 </div></section></div>
 <div class="pg" data-p="prijava"><style>
@@ -388,7 +387,7 @@ document.getElementById('fil').addEventListener('click',e=>{const b=e.target.clo
 function article(){
   const W=D.filter(x=>x.d>='2026-12-01'&&x.d<='2026-12-05');
   const n=l=>W.filter(x=>x.l===l).length;
-  document.getElementById('art-p1').textContent=`Od 1. do 5. prosinca na rasporedu je bilo ${W.length} radionica: ${n('Dugo Selo')} u Dugom Selu, ${n('Rugvica')} u Rugvici i ${n('Brckovljani')} u Brckovljanima. Vježbalo se, igralo, učilo raditi na računalu i stvaralo rukama.`;
+  document.getElementById('art-p1').textContent=`Od 1. do 5. prosinca na rasporedu je bilo ${W.length} aktivnosti: ${n('Dugo Selo')} u Dugom Selu, ${n('Rugvica')} u Rugvici i ${n('Brckovljani')} u Brckovljanima. Vježbalo se, igralo, učilo raditi na računalu i stvaralo rukama.`;
 }
 const CA=791,CO=303;
 const Y=[{t:'1. projektna godina',p:'25.5.2026. – 24.5.2027.',a:237,o:373,s:'u tijeku'},{t:'2. projektna godina',p:'25.5.2027. – 24.5.2028.',a:0,o:0,s:'počinje 25.5.2027.'},{t:'3. projektna godina',p:'25.5.2028. – 25.5.2029.',a:0,o:0,s:'počinje 25.5.2028.'}];
