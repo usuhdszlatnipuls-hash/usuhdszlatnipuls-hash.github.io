@@ -273,11 +273,11 @@ section{padding:80px 0}.sky{background:var(--sky)}.navy{background:var(--navy);c
 </style>
 <section id="kalendar"><div class="w">
 <h2>Mjesečni kalendar aktivnosti</h2>
-<p class="lead">Prosinac 2026. Kalendar se puni sam iz aplikacije Zlatni puls. Svaka izmjena dobiva svoj PDF i snimku zaslona.</p>
+<p class="lead"><span id="cal-m">Prosinac 2026.</span> Kalendar se puni sam iz aplikacije Zlatni puls. Svaka izmjena dobiva svoj PDF i snimku zaslona.</p>
 <div class="cal-bar" id="fil"></div>
 <div class="grid" id="grid"></div>
 <div class="legend"><span><i style="background:#2f6fd6"></i>Dugo Selo</span><span><i style="background:#f2b632"></i>Brckovljani</span><span><i style="background:#7b4bc4"></i>Rugvica</span></div>
-<div class="izm"><div><b>Mjesečni kalendar aktivnosti – prosinac 2026.</b><span>Objavljeno 26.11.2026. · PDF i snimka zaslona u arhivi</span></div><div><b>1. izmjena</b><span>Ovdje će se sama upisati sljedeća izmjena s datumom i vremenom</span></div></div>
+<div class="izm"><div><b>Mjesečni kalendar aktivnosti – prosinac 2026.</b><span>Objavljeno 26.11.2026. · PDF i snimka zaslona u arhivi</span></div><div><b>1. izmjena – prosinac 2026.</b><span>13.12.2026.</span></div><div><b>2. izmjena – prosinac 2026.</b><span>28.12.2026. · dodane sportsko-rekreativne radionice u Dugom Selu 28.12. i 30.12., 16–17 h</span></div><div><b>Mjesečni kalendar aktivnosti – siječanj 2027.</b><span>Objavljeno 28.12.2026. · aktivnosti od 11. do 29.1.2027.</span></div></div>
 </div></section></div>
 <div class="pg" data-p="novosti"><style>
 .art{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
@@ -364,8 +364,8 @@ const IMG={'Dugo Selo':'ds-igre','Brckovljani':'brc-sport','Rugvica':'rug-rukotv
 const DN=['ned','pon','uto','sri','čet','pet','sub'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=s=>new Date(s+'T12:00');
-let D=[],F='Sve';
-fetch('prosinac.json').then(r=>r.json()).then(j=>{D=j;week();cal();article()});
+let D=[],F='Sve';const MO=[['2026-12','Prosinac 2026.'],['2027-01','Siječanj 2027.']];let M=(()=>{const n=new Date();const k=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;return MO.some(m=>m[0]===k)?k:(k>MO[MO.length-1][0]?MO[MO.length-1][0]:MO[0][0])})();
+Promise.all(['prosinac.json','sijecanj.json'].map(f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(a=>{D=a.flat();week();cal();article()});
 
 function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function week(){
@@ -374,17 +374,17 @@ function week(){
   if(!D.some(x=>x.d>=a&&x.d<=b)){const n=D.find(x=>x.d>=a);if(n){const m=dt(n.d);m.setDate(m.getDate()-((m.getDay()+6)%7));a=iso(m);const e=new Date(m);e.setDate(m.getDate()+6);b=iso(e)}}
   const W=D.filter(x=>x.d>=a&&x.d<=b);
   if(W.length){const MJG=['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];const f=dt(W[0].d),z=dt(W[W.length-1].d);document.getElementById('wk-t').textContent=`${f.getDate()}.–${z.getDate()}. ${MJG[z.getMonth()]} ${z.getFullYear()}.`}
-  document.getElementById('cols').innerHTML=LOC.map(l=>`<div class="col" style="--lc:${C[l]}"><img src="img/${IMG[l]}.jpg" alt=""><h3>${l}</h3><ol>${W.filter(x=>x.l===l).map(x=>{const d=dt(x.d);return `<li class="wl" data-i="${D.indexOf(x)}" tabindex="0" role="button"><div class="dn">${DN[d.getDay()]}<b>${d.getDate()}.12.</b></div><div><span class="t">${esc(x.od)}–${esc(x.do)}</span><div class="a">${esc(x.a)}</div><div class="m">${esc(x.o?x.o+' · ':'')}${esc(x.m)}${x.adr?', '+esc(x.adr):''}</div><div class="m">Voditelj: ${esc(x.v)}</div></div></li>`}).join('')}</ol></div>`).join('');
+  document.getElementById('cols').innerHTML=LOC.map(l=>`<div class="col" style="--lc:${C[l]}"><img src="img/${IMG[l]}.jpg" alt=""><h3>${l}</h3><ol>${W.filter(x=>x.l===l).map(x=>{const d=dt(x.d);return `<li class="wl" data-i="${D.indexOf(x)}" tabindex="0" role="button"><div class="dn">${DN[d.getDay()]}<b>${d.getDate()}.${d.getMonth()+1}.</b></div><div><span class="t">${esc(x.od)}–${esc(x.do)}</span><div class="a">${esc(x.a)}</div><div class="m">${esc(x.o?x.o+' · ':'')}${esc(x.m)}${x.adr?', '+esc(x.adr):''}</div><div class="m">Voditelj: ${esc(x.v)}</div></div></li>`}).join('')}</ol></div>`).join('');
 }
 function cal(){
   const fil=document.getElementById('fil');
-  fil.innerHTML=['Sve',...LOC].map(l=>`<button class="chip" aria-pressed="${l===F}" data-l="${l}">${l==='Sve'?'Sva mjesta':l}</button>`).join('');
-  const days=[];for(let i=1;i<=31;i++){const s='2026-12-'+String(i).padStart(2,'0');const w=dt(s).getDay();if(w>0)days.push(s)}
+  fil.innerHTML=MO.map(([k,n])=>`<button class="chip" aria-pressed="${k===M}" data-m="${k}">${n}</button>`).join('')+['Sve',...LOC].map(l=>`<button class="chip" aria-pressed="${l===F}" data-l="${l}">${l==='Sve'?'Sva mjesta':l}</button>`).join('');
+  const cm=document.getElementById('cal-m');if(cm)cm.textContent=(MO.find(m=>m[0]===M)||MO[0])[1];const days=[];const nd=new Date(+M.slice(0,4),+M.slice(5),0).getDate();for(let i=1;i<=nd;i++){const s=M+'-'+String(i).padStart(2,'0');const w=dt(s).getDay();if(w>0)days.push(s)}
   const pad=dt(days[0]).getDay()-1;
   const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
   document.getElementById('grid').innerHTML=['Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'].map(h=>`<div class="gh">${h}</div>`).join('')+'<div class="day x"></div>'.repeat(pad)+days.map(s=>{const E=D.filter(x=>x.d===s&&(F==='Sve'||x.l===F));return `<div class="day${E.length?'':' x'}${s===today?' now':''}"><div class="n">${dt(s).getDate()}.</div>${E.map(x=>`<button class="ev" style="--c:${C[x.l]}" data-i="${D.indexOf(x)}"><b>${esc(x.od)}–${esc(x.do)}</b><span class="nm">${esc(x.a)}</span><small>${esc(x.m)}${x.adr?', '+esc(x.adr):''}</small><small>Voditelj: ${esc(x.v)}</small></button>`).join('')}</div>`}).join('');
 }
-document.getElementById('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.l;cal()});
+document.getElementById('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){M=b.dataset.m;cal();return}F=b.dataset.l;cal()});
 function article(){
   const W=D.filter(x=>x.d>='2026-12-01'&&x.d<='2026-12-05');
   const n=l=>W.filter(x=>x.l===l).length;
@@ -397,7 +397,7 @@ document.getElementById('yrs').innerHTML=Y.map(y=>`<div class="yr"><h3>${y.t}</h
 const nums=document.querySelectorAll('.num');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.closest('.yr')?.classList.add('vis');const N=+e.target.dataset.n,t0=performance.now();const red=matchMedia('(prefers-reduced-motion:reduce)').matches;const st=t=>{const k=red?1:Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(N*(1-(1-k)**3)).toLocaleString('hr-HR');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.4});
 
-const A=[['Prosinac 2026.',['Mjesečni kalendar aktivnosti – prosinac 2026.','Ovaj tjedan u Zlatnom pulsu, 14.–19.12.','Ovaj tjedan u Zlatnom pulsu, 21.–23.12.','Što smo radili: 1.–5.12.']],['Studeni 2026.',['Mjesečni kalendar aktivnosti – studeni 2026.','Tjedni pregledi']],['Listopad 2026.',['Mjesečni kalendar aktivnosti – listopad 2026.','Izlet Vukovar 24.10.2026.']],['Rujan 2026.',['Mjesečni kalendar aktivnosti – rujan 2026.']],['Kolovoz 2026.',['Besplatne edukacije','Tjedni pregled 10.–16.8.']],['Srpanj 2026.',['Izlet Novi Vinodolski']],['Lipanj 2026.',['Projekt Zlatni puls je započeo','Otvaranje info kutaka','Sportsko-zdravstvena manifestacija 6.6.']]];
+const A=[['Siječanj 2027.',['Mjesečni kalendar aktivnosti – siječanj 2027.']],['Prosinac 2026.',['Mjesečni kalendar aktivnosti – prosinac 2026.','Mjesečni kalendar – 1. izmjena (13.12.)','Mjesečni kalendar – 2. izmjena (28.12.)','Ovaj tjedan u Zlatnom pulsu, 14.–19.12.','Ovaj tjedan u Zlatnom pulsu, 21.–23.12.','Što smo radili: 1.–5.12.']],['Studeni 2026.',['Mjesečni kalendar aktivnosti – studeni 2026.','Tjedni pregledi']],['Listopad 2026.',['Mjesečni kalendar aktivnosti – listopad 2026.','Izlet Vukovar 24.10.2026.']],['Rujan 2026.',['Mjesečni kalendar aktivnosti – rujan 2026.']],['Kolovoz 2026.',['Besplatne edukacije','Tjedni pregled 10.–16.8.']],['Srpanj 2026.',['Izlet Novi Vinodolski']],['Lipanj 2026.',['Projekt Zlatni puls je započeo','Otvaranje info kutaka','Sportsko-zdravstvena manifestacija 6.6.']]];
 document.getElementById('arch').innerHTML=A.map(([m,l],i)=>`<details${i?'':' open'}><summary>${m}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
 
 const P=['pocetna','tjedan','kalendar','novosti','prijava','arhiva'];
