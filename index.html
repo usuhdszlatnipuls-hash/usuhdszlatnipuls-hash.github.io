@@ -378,13 +378,13 @@ function week(){
 ;try{plakati(W)}catch(e){console.error(e)}
 }
 function plakati(W){const box=document.querySelector('.posters');if(!box)return;const L=['Dugo Selo','Brckovljani','Rugvica'];const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(async()=>{const [logo,vid,qr]=await Promise.all(['img/logo.png','img/vidljivost.png','img/qr-aplikacija.png'].map(ld));const ph=await Promise.all(L.map(l=>ld('img/'+IMG[l]+'.jpg')));
+(document.fonts?document.fonts.ready:Promise.resolve()).then(async()=>{const [logo,vid,qr]=await Promise.all(['img/logo.png','img/vidljivost.png','img/qr-aplikacija.png'].map(ld));const PHM={'Dugo Selo':{'A2.2.2':'ds-sport-guu','A2.1.2':'ds-informatika','A2.2.1':'ds-sah'},'Brckovljani':{'A2.2.2':'brc-sport','A2.2.1':'brc-bela'},'Rugvica':{'A2.2.5':'rug-rukotvorine'}};const fot=l=>{const n={};W.filter(x=>x.l===l).forEach(x=>{n[x.s]=(n[x.s]||0)+1});const s=Object.keys(n).sort((a,b)=>n[b]-n[a]).find(s=>(PHM[l]||{})[s]);return s?PHM[l][s]:IMG[l]};const ph=await Promise.all(L.map(l=>ld('img/'+fot(l)+'.jpg')));
 box.querySelectorAll('img').forEach(i=>i.remove());let k=0;L.forEach((l,n)=>{const E=W.filter(x=>x.l===l);if(!E.length)return;let url;try{url=plakat(l,E,logo,vid,qr,ph[n])}catch(e){console.error(e);return}const im=new Image();im.src=url;im.alt='Plakat '+l+' za ovaj tjedan';box.appendChild(im);k++});box.style.display=k?'':'none'})}
 function plakat(l,E,logo,vid,qr,ph){const Wd=1000,H=1414,c=document.createElement('canvas');c.width=Wd;c.height=H;const g=c.getContext('2d');const col=C[l],F='Lexend,sans-serif';
 g.fillStyle='#fff';g.fillRect(0,0,Wd,H);g.fillStyle='#16255c';g.fillRect(0,0,Wd,230);g.fillStyle=col;g.fillRect(0,230,Wd,14);
 if(logo){g.save();g.beginPath();g.arc(110,115,80,0,7);g.fillStyle='#fff';g.fill();g.clip();g.drawImage(logo,34,39,152,152);g.restore()}
 g.fillStyle='#f2b632';g.font='600 34px '+F;g.fillText('Ovaj tjedan u Zlatnom pulsu',215,82);g.fillStyle='#fff';g.font='800 62px '+F;g.fillText(l,215,152);g.font='500 30px '+F;g.fillText(document.getElementById('wk-t').textContent,215,202);
-let y=244;if(ph){const h=220;let sw=ph.width,sh=sw*h/Wd;if(sh>ph.height){sh=ph.height;sw=sh*Wd/h}g.drawImage(ph,(ph.width-sw)/2,(ph.height-sh)/2,sw,sh,0,y,Wd,h);y+=h}
+let y=244;if(ph){const h=E.length<=4?320:220;let sw=ph.width,sh=sw*h/Wd;if(sh>ph.height){sh=ph.height;sw=sh*Wd/h}g.drawImage(ph,(ph.width-sw)/2,(ph.height-sh)/2,sw,sh,0,y,Wd,h);y+=h}
 y+=30;const bottom=H-270,TW=Wd-320;
 const fit=(s,f,mw)=>{g.font=f;const w=String(s).split(' ');const o=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(g.measureText(t).width>mw&&cur){o.push(cur);cur=x}else cur=t}if(cur)o.push(cur);return o};
 const nm=x=>x.a+(x.o?' ('+x.o+')':''),mj=x=>x.m+(x.adr?', '+x.adr:'');
